@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English with Mixlass</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background-color: #ffffff;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            padding: 2.5rem;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .header h1 {
+            color: #ff6600;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        .header p {
+            color: #6b7280;
+            font-size: 1rem;
+            margin-top: 0.5rem;
+        }
+        .section-title {
+            background-color: #ff6600;
+            color: #ffffff;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+        .task-block {
+            margin-bottom: 2rem;
+        }
+        .task-block h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+        .task-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+        .task-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .task-text {
+            color: #4b5563;
+        }
+        .input-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .input-group span {
+            color: #1f2937;
+            font-weight: 700;
+        }
+        .input-group input[type="text"] {
+            flex: 1;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            border: 1px solid #d1d5db;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .input-group input[type="text"]:focus {
+            border-color: #ff6600;
+        }
+        .result-message {
+            margin-top: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        .correct {
+            color: #10b981;
+        }
+        .incorrect {
+            color: #ef4444;
+        }
+        .explanation {
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-top: 0.25rem;
+        }
+        .choice-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .choice-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .choice-item p {
+            color: #4b5563;
+        }
+        .choice-item .options {
+            display: flex;
+            gap: 0.75rem;
+        }
+        .choice-item input[type="radio"] {
+            accent-color: #ff6600;
+            cursor: pointer;
+        }
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .button-group button {
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 700;
+            transition: background-color 0.2s, transform 0.2s;
+            cursor: pointer;
+        }
+        .button-group button:hover {
+            transform: translateY(-2px);
+        }
+        #check-btn {
+            background-color: #ff6600;
+            color: #ffffff;
+            border: none;
+        }
+        #reset-btn {
+            background-color: #ffffff;
+            color: #ff6600;
+            border: 2px solid #ff6600;
+        }
+        .feedback {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            display: none;
+            text-align: center;
+        }
+        .feedback.correct {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+        .feedback.incorrect {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        .task-list li {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .task-list li::before {
+            content: attr(data-number);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            color: #ff6600;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex justify-center items-start p-8 min-h-screen">
+    <div class="container">
+        <div class="header">
+            <h1 class="text-orange-600 text-4xl font-extrabold">English with Mixlass</h1>
+            <p class="text-gray-500 font-bold text-sm mt-2">LEARN.SHARE.CONNECT</p>
+        </div>
+
+        <div class="task-block">
+            <h2 class="section-title">GRAMMAR</h2>
+            <p class="text-xl font-bold mb-2">verb patterns</p>
+            <p class="text-lg font-bold mb-4">4A Complete the sentences with the correct form of the verbs in brackets.</p>
+            <ul class="task-list" id="grammar-task-a">
+                <li data-number="1">
+                    <label class="task-text">I'm interested in <input type="text" data-answer="learning" class="border rounded-md px-2 py-1 w-48 text-gray-800" placeholder=""> Chinese. (learn)</label>
+                </li>
+                <li data-number="2">
+                    <label class="task-text"><input type="text" data-answer="Working" class="border rounded-md px-2 py-1 w-48 text-gray-800" placeholder=""> at night can be really tiring. (work)</label>
+                </li>
+                <li data-number="3">
+                    <label class="task-text">Before <input type="text" data-answer="starting" class="border rounded-md px-2 py-1 w-48 text-gray-800" placeholder=""> university, I worked abroad for two months. (start)</label>
+                </li>
+                <li data-number="4">
+                    <label class="task-text">I've decided <input type="text" data-answer="to get" class="border rounded-md px-2 py-1 w-48 text-gray-800" placeholder=""> a pet. (get)</label>
+                </li>
+                <li data-number="5">
+                    <label class="task-text">I can't imagine <input type="text" data-answer="living" class="border rounded-md px-2 py-1 w-48 text-gray-800" placeholder=""> in a huge house. (live)</label>
+                </li>
+                <li data-number="6">
+                    <label class="task-text">We'd like <input type="text" data-answer="to have" class="border rounded-md px-2 py-1 w-48 text-gray-800" placeholder=""> the pasta, please. (have)</label>
+                </li>
+                <li data-number="7">
+                    <label class="task-text">I miss <input type="text" data-answer="seeing" class="border rounded-md px-2 py-1 w-48 text-gray-800" placeholder=""> my friend now he's moved to a different city. (see)</label>
+                </li>
+                <li data-number="8">
+                    <label class="task-text"><input type="text" data-answer="Hearing" class="border rounded-md px-2 py-1 w-48 text-gray-800" placeholder=""> the news has made me feel sad. (hear)</label>
+                </li>
+            </ul>
+        </div>
+
+        <div class="task-block">
+            <p class="text-lg font-bold mb-4">B Choose the correct word or phrase to complete the sentences.</p>
+            <ul class="task-list" id="grammar-task-b">
+                <li data-number="1">
+                    <p class="task-text">We _____________ see you soon.</p>
+                    <div class="options flex space-x-4 ml-6">
+                        <label><input type="radio" name="g_q1" value="a"> hoping to</label>
+                        <label><input type="radio" name="g_q1" value="b" data-correct> hope to</label>
+                        <label><input type="radio" name="g_q1" value="c"> to hope</label>
+                    </div>
+                </li>
+                <li data-number="2">
+                    <p class="task-text">I promise _____________ all the dishes if you cook.</p>
+                    <div class="options flex space-x-4 ml-6">
+                        <label><input type="radio" name="g_q2" value="a" data-correct> to clean</label>
+                        <label><input type="radio" name="g_q2" value="b"> cleaning</label>
+                        <label><input type="radio" name="g_q2" value="c"> clean</label>
+                    </div>
+                </li>
+                <li data-number="3">
+                    <p class="task-text">After _____________ the first page of this book, I don't think it's for me.</p>
+                    <div class="options flex space-x-4 ml-6">
+                        <label><input type="radio" name="g_q3" value="a"> read</label>
+                        <label><input type="radio" name="g_q3" value="b"> to read</label>
+                        <label><input type="radio" name="g_q3" value="c" data-correct> reading</label>
+                    </div>
+                </li>
+                <li data-number="4">
+                    <p class="task-text">I try to avoid _____________ anything that I don't enjoy.</p>
+                    <div class="options flex space-x-4 ml-6">
+                        <label><input type="radio" name="g_q4" value="a"> a do</label>
+                        <label><input type="radio" name="g_q4" value="b" data-correct> doing</label>
+                        <label><input type="radio" name="g_q4" value="c"> c to do</label>
+                    </div>
+                </li>
+                <li data-number="5">
+                    <p class="task-text">Tom and Mike have decided _____________ a boat.</p>
+                    <div class="options flex space-x-4 ml-6">
+                        <label><input type="radio" name="g_q5" value="a"> buying</label>
+                        <label><input type="radio" name="g_q5" value="b" data-correct> to buy</label>
+                        <label><input type="radio" name="g_q5" value="c"> buy</label>
+                    </div>
+                </li>
+                <li data-number="6">
+                    <p class="task-text">Please stop _____________ that loud noise!</p>
+                    <div class="options flex space-x-4 ml-6">
+                        <label><input type="radio" name="g_q6" value="a" data-correct> making</label>
+                        <label><input type="radio" name="g_q6" value="b"> to make</label>
+                        <label><input type="radio" name="g_q6" value="c"> make</label>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <div class="task-block">
+            <h2 class="section-title">VOCABULARY</h2>
+            <p class="text-lg font-bold mb-4">jobs; work</p>
+            <p class="text-lg font-bold mb-4">1 Match the people and their skills (1–8) with the jobs in the box.</p>
+            <p class="mb-4 text-sm bg-gray-100 p-2 rounded-md">chef financial consultant gardener journalist mechanic musician plumber shop assistant</p>
+            <ul class="task-list" id="vocabulary-task-a">
+                <li data-number="1">
+                    <label class="task-text">James loves cars and fixing things. <input type="text" data-answer="mechanic" class="border rounded-md px-2 py-1 w-48 text-gray-800"></label>
+                </li>
+                <li data-number="2">
+                    <label class="task-text">Anna enjoys repairing things in the home that use water. <input type="text" data-answer="plumber" class="border rounded-md px-2 py-1 w-48 text-gray-800"></label>
+                </li>
+                <li data-number="3">
+                    <label class="task-text">Harley is good at growing plants. <input type="text" data-answer="gardener" class="border rounded-md px-2 py-1 w-48 text-gray-800"></label>
+                </li>
+                <li data-number="4">
+                    <label class="task-text">Theo has a good understanding of taste and enjoys cooking. <input type="text" data-answer="chef" class="border rounded-md px-2 py-1 w-48 text-gray-800"></label>
+                </li>
+                <li data-number="5">
+                    <label class="task-text">Billie is a guitar player in a band. <input type="text" data-answer="musician" class="border rounded-md px-2 py-1 w-48 text-gray-800"></label>
+                </li>
+                <li data-number="6">
+                    <label class="task-text">Maria is a very good writer. <input type="text" data-answer="journalist" class="border rounded-md px-2 py-1 w-48 text-gray-800"></label>
+                </li>
+                <li data-number="7">
+                    <label class="task-text">Martina enjoys maths and is good with numbers. <input type="text" data-answer="financial consultant" class="border rounded-md px-2 py-1 w-48 text-gray-800"></label>
+                </li>
+                <li data-number="8">
+                    <label class="task-text">Jon is good at helping customers. <input type="text" data-answer="shop assistant" class="border rounded-md px-2 py-1 w-48 text-gray-800"></label>
+                </li>
+            </ul>
+        </div>
+
+        <div class="task-block">
+            <p class="text-lg font-bold mb-4">B Choose the correct word or phrase to complete the sentences.</p>
+            <ul class="task-list" id="vocabulary-task-c">
+                <li data-number="1">
+                    <p class="task-text">My job is _____________ – I work sixteen hours a week.</p>
+                    <div class="options flex space-x-4 ml-6">
+                        <label><input type="radio" name="v_q1" value="a"> out of work</label>
+                        <label><input type="radio" name="v_q1" value="b" data-correct> part-time</label>
+                        <label><input type="radio" name="v_q1" value="c"> responsible</label>
+                    </div>
+                </li>
+                <li data-number="2">
+                    <p class="task-text">We get paid our _____________ every Friday, but I don't think we get paid enough!</p>
+                    <div class="options flex space-x-4 ml-6">
+                        <label><input type="radio" name="v_q2" value="a" data-correct> wages</label>
+                        <label><input type="radio" name="v_q2" value="b"> qualifications</label>
+                        <label><input type="radio" name="v_q2" value="c"> career</label>
+                    </div>
+                </li>
+                <li data-number="3">
+                    <p class="task-text">I'm _____________ for managing the shop.</p>
+                    <div class="options flex space-x-4 ml-6">
+                        <label><input type="radio" name="v_q3" value="a"> a full-time</label>
+                        <label><input type="radio" name="v_q3" value="b" data-correct> responsible</label>
+                        <label><input type="radio" name="v_q3" value="c"> out of work</label>
+                    </div>
+                </li>
+                <li data-number="4">
+                    <p class="task-text">The teaching _____________ needs positive, patient and kind teachers.</p>
+                    <div class="options flex space-x-4 ml-6">
+                        <label><input type="radio" name="v_q4" value="a" data-correct> profession</label>
+                        <label><input type="radio" name="v_q4" value="b"> qualification</label>
+                        <label><input type="radio" name="v_q4" value="c"> career</label>
+                    </div>
+                </li>
+                <li data-number="5">
+                    <p class="task-text">You need college _____________ to be a plumber.</p>
+                    <div class="options flex space-x-4 ml-6">
+                        <label><input type="radio" name="v_q5" value="a"> volunteers</label>
+                        <label><input type="radio" name="v_q5" value="b"> wages</label>
+                        <label><input type="radio" name="v_q5" value="c" data-correct> qualifications</label>
+                    </div>
+                </li>
+                <li data-number="6">
+                    <p class="task-text">Alex is _____________ at the moment, but hopefully he'll have a job soon.</p>
+                    <div class="options flex space-x-4 ml-6">
+                        <label><input type="radio" name="v_q6" value="a"> a full-time</label>
+                        <label><input type="radio" name="v_q6" value="b"> responsible</label>
+                        <label><input type="radio" name="v_q6" value="c" data-correct> out of work</label>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+
+        <div class="button-group">
+            <button id="check-btn">Проверить</button>
+            <button id="reset-btn">Сбросить</button>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('check-btn').addEventListener('click', checkAnswers);
+        document.getElementById('reset-btn').addEventListener('click', resetAnswers);
+
+        function normalizeAnswer(answer) {
+            // Нормализуем ответ: приводим к нижнему регистру, удаляем знаки препинания и лишние пробелы.
+            return answer.toLowerCase().replace(/['.,?!]/g, '').trim();
+        }
+
+        function checkAnswers() {
+            // Проверка заданий с текстовыми полями
+            document.querySelectorAll('input[type="text"]').forEach(input => {
+                const correctAnswer = normalizeAnswer(input.dataset.answer);
+                const userAnswer = normalizeAnswer(input.value);
+                const parent = input.closest('li') || input.closest('p');
+                let resultMessage = parent.querySelector('.result-message');
+                if (!resultMessage) {
+                    resultMessage = document.createElement('div');
+                    resultMessage.className = 'result-message';
+                    parent.appendChild(resultMessage);
+                }
+
+                if (userAnswer === correctAnswer) {
+                    resultMessage.textContent = 'Правильно!';
+                    resultMessage.className = 'result-message correct';
+                } else if (userAnswer === '') {
+                    resultMessage.textContent = `Вы пропустили этот вопрос. Правильный ответ: ${input.dataset.answer}`;
+                    resultMessage.className = 'result-message incorrect';
+                } else {
+                    resultMessage.textContent = `Неправильно. Правильный ответ: ${input.dataset.answer}`;
+                    resultMessage.className = 'result-message incorrect';
+                }
+            });
+
+            // Проверка заданий с радиокнопками
+            document.querySelectorAll('ul.task-list li').forEach(item => {
+                const radioButtons = item.querySelectorAll('input[type="radio"]');
+                if (radioButtons.length > 0) {
+                    const isCorrect = Array.from(radioButtons).some(radio => radio.checked && radio.dataset.correct !== undefined);
+                    const isChecked = Array.from(radioButtons).some(radio => radio.checked);
+                    let resultMessage = item.querySelector('.result-message');
+                    if (!resultMessage) {
+                        resultMessage = document.createElement('div');
+                        resultMessage.className = 'result-message';
+                        item.appendChild(resultMessage);
+                    }
+
+                    if (isCorrect) {
+                        resultMessage.textContent = 'Правильно!';
+                        resultMessage.className = 'result-message correct';
+                    } else if (!isChecked) {
+                        const correctLabel = Array.from(radioButtons).find(radio => radio.dataset.correct !== undefined);
+                        const correctAnswerText = correctLabel.closest('label').textContent.trim();
+                        resultMessage.textContent = `Вы пропустили этот вопрос. Правильный ответ: ${correctAnswerText}.`;
+                        resultMessage.className = 'result-message incorrect';
+                    } else {
+                        const correctLabel = Array.from(radioButtons).find(radio => radio.dataset.correct !== undefined);
+                        const correctAnswerText = correctLabel.closest('label').textContent.trim();
+                        resultMessage.textContent = `Неправильно. Правильный ответ: ${correctAnswerText}.`;
+                        resultMessage.className = 'result-message incorrect';
+                    }
+                }
+            });
+        }
+
+        function resetAnswers() {
+            // Сброс текстовых полей
+            document.querySelectorAll('input[type="text"]').forEach(input => {
+                input.value = '';
+                const parent = input.closest('li') || input.closest('p');
+                const resultMessage = parent.querySelector('.result-message');
+                if (resultMessage) {
+                    resultMessage.remove();
+                }
+            });
+
+            // Сброс радиокнопок
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.checked = false;
+                const parent = radio.closest('li');
+                const resultMessage = parent.querySelector('.result-message');
+                if (resultMessage) {
+                    resultMessage.remove();
+                }
+            });
+        }
+    </script>
+</body>
+</html>
